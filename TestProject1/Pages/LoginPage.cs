@@ -14,7 +14,7 @@ namespace R4QMobileAutomation.Pages
         public LoginPage(IOSDriver driver)
         {
             this.driver = driver;
-            this.wait = new WebDriverWait(driver, TimeSpan.FromSeconds(130));
+            this.wait = new WebDriverWait(driver, TimeSpan.FromSeconds(150));
         }
 
         private By ContinueButtonLocator =
