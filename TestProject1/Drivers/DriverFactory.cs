@@ -4,7 +4,12 @@ using OpenQA.Selenium.Appium.iOS;
 namespace R4QMobileAutomation.Drivers
 {
     public class DriverFactory
+
     {
+        private static readonly ThreadLocal<AppiumDriver?> _driver = new();
+
+        public static AppiumDriver? Driver => _driver.Value;
+
         public static IOSDriver CreateDriver()
         {
             IOSDriver driver;
@@ -42,6 +47,25 @@ namespace R4QMobileAutomation.Drivers
             driver = new IOSDriver(new Uri(hubUrl), options);
 
             return driver;
+        
+        }
+        public static void QuitDriver()
+         {
+            try
+
+            {
+                _driver.Value?.Quit();
+
+                _driver.Value = null;
+
+                Console.WriteLine("[INFO] Driver quit successfully");
+            }
+            catch (Exception ex)
+            {
+
+                Console.WriteLine($"[WARN] Failed to quit driver: {ex.Message}");
+            }
+
         }
     }
 }

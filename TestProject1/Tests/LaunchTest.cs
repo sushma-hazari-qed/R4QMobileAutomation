@@ -19,11 +19,10 @@ namespace R4QMobileAutomation.Tests
         [Test]
         public void AppLaunchesSuccessfully()
         {
-            //Thread.Sleep(18000); // allow app to load
+            //Thread.Sleep(15000); // allow app to load
 
             var loginPage = new LoginPage(driver);
-
-            Thread.Sleep(5000); // wait for the login page to be fully interactive
+            Thread.Sleep(4000); // wait for the login page to be fully interactive
 
             loginPage.ClickContinue();
             Thread.Sleep(3000);
@@ -45,7 +44,13 @@ namespace R4QMobileAutomation.Tests
             //New: PIN PAGE
             var pinPage = new PinPage(driver);
             pinPage.EnterAndConfirmPin("0000");
-            Thread.Sleep(550000);
+
+          loginPage.setuppage();
+            //Thread.Sleep(55000);
+
+           loginPage.VisitPage();
+            
+
         }
 
         [TearDown]
@@ -53,6 +58,10 @@ namespace R4QMobileAutomation.Tests
         {
             driver?.Quit();
             driver?.Dispose();
+                      
+            //DriverFactory.Driver?.Quit();
         }
+
     }
 }
+
